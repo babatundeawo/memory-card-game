@@ -1,0 +1,18 @@
+{
+  "name": "memory-card-game",
+  "version": "1.0.0",
+  "description": "A free, installable memory card game. Flip cards and match pairs for fun!",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "sharp": "^0.35.6"
+  }
+}

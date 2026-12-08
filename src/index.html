@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Memory Card Game | Flip and match pairs</title>
+  <meta name="description" content="A free memory card game. Flip cards, match pairs, beat your best score. Play solo or with a friend, on any phone, even offline.">
+  <link rel="canonical" href="https://babatundeawo.github.io/memory-card-game/">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf7ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0a1f" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Memory Card Game">
+  <meta property="og:description" content="Flip cards and match pairs for fun! Free, fast and works offline.">
+  <meta property="og:url" content="https://babatundeawo.github.io/memory-card-game/">
+  <meta property="og:image" content="https://babatundeawo.github.io/memory-card-game/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Colourful memory cards on a violet background with the words Memory Card Game">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Memory Game">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <script src="js/theme-init.js"></script>
+  <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Memory Card Game",
+    "url": "https://babatundeawo.github.io/memory-card-game/",
+    "description": "A free memory card game. Flip cards and match pairs, solo or with a friend.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9L12 2.8z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#board">Skip to the game board</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Memory Card Game, home">
+        <img src="icons/icon.svg" alt="" width="36" height="36">
+        <span class="brand-name">Memory Cards</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-install" type="button" hidden aria-label="Install the game"><svg aria-hidden="true"><use href="#i-install"/></svg></button>
+        <button class="icon-btn" id="btn-share" type="button" aria-label="Share this game"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Sound is on, press to mute"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Switch to dark theme"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Memory Card Game</h1>
+      <p class="tagline">Flip cards and match pairs for fun!</p>
+    </section>
+
+    <noscript><p class="notice">This game needs JavaScript. Please turn it on in your browser settings and reload the page.</p></noscript>
+
+    <section class="panel" aria-label="Game settings">
+      <fieldset class="field">
+        <legend>Level</legend>
+        <div class="segmented" role="radiogroup" aria-label="Level">
+          <label><input type="radio" name="level" value="easy"><span>Easy <small>4×3</small></span></label>
+          <label><input type="radio" name="level" value="medium" checked><span>Medium <small>4×4</small></span></label>
+          <label><input type="radio" name="level" value="hard"><span>Hard <small>6×6</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Players</legend>
+        <div class="segmented" role="radiogroup" aria-label="Players">
+          <label><input type="radio" name="players" value="1" checked><span>1 player</span></label>
+          <label><input type="radio" name="players" value="2"><span>2 players</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="pack">Card theme</label>
+        <select id="pack" class="select">
+          <option value="animals">Animals</option>
+          <option value="stem">STEM and Coding</option>
+          <option value="naija">Nigerian Culture</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" id="btn-new" type="button">New game</button>
+    </section>
+
+    <section class="stats" aria-label="Game progress">
+      <div class="stat" id="stat-solo">
+        <div class="stat-item"><span class="stat-label">Moves</span><span class="stat-value" id="moves">0</span></div>
+        <div class="stat-item"><span class="stat-label">Time</span><span class="stat-value" id="time">0:00</span></div>
+        <div class="stat-item"><span class="stat-label">Best</span><span class="stat-value" id="best">None yet</span></div>
+      </div>
+      <div class="stat stat-duo" id="stat-duo" hidden>
+        <div class="stat-item player" id="p1"><span class="stat-label">Player 1</span><span class="stat-value" id="score1">0</span></div>
+        <div class="stat-item player" id="p2"><span class="stat-label">Player 2</span><span class="stat-value" id="score2">0</span></div>
+      </div>
+    </section>
+
+    <div class="board-shell">
+      <div id="board" class="board" role="group" aria-label="Memory cards" tabindex="-1"></div>
+    </div>
+    <p class="hint" id="hint">Tap a card to flip it. Find every matching pair.</p>
+
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by Techbase Consultant Services. Works offline once loaded.</p>
+      <p class="small">Display font: Fredoka, SIL Open Font License. Card artwork uses standard emoji.</p>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" role="region" aria-label="Notifications"></div>
+
+  <dialog id="win-dialog" class="dialog" aria-labelledby="win-title">
+    <form method="dialog" class="dialog-body">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <h2 id="win-title">You did it!</h2>
+      <div class="stars" id="win-stars" role="img" aria-label="Rating"></div>
+      <p id="win-text" class="win-text"></p>
+      <p id="win-best" class="win-best" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn-primary" id="win-again" value="again">Play again</button>
+        <button class="btn btn-ghost" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ios-dialog" class="dialog" aria-labelledby="ios-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="ios-title">Install on iPhone or iPad</h2>
+      <ol class="steps">
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button <svg class="inline-icon" aria-hidden="true"><use href="#i-share"/></svg> at the bottom of the screen.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>. The game now opens like an app.</li>
+      </ol>
+      <div class="dialog-actions"><button class="btn btn-primary" value="close">Got it</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

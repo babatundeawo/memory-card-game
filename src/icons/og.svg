@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1040" cy="90" r="220" fill="#f59e0b" opacity=".18"/>
+  <circle cx="120" cy="600" r="260" fill="#c4b5fd" opacity=".14"/>
+
+  <g transform="rotate(-8 330 330)">
+    <rect x="620" y="150" width="150" height="190" rx="24" fill="#ffffff"/>
+    <rect x="800" y="150" width="150" height="190" rx="24" fill="#f59e0b"/>
+    <text x="875" y="270" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="700" text-anchor="middle" fill="#ffffff">?</text>
+    <rect x="980" y="150" width="150" height="190" rx="24" fill="#f59e0b"/>
+    <text x="1055" y="270" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="700" text-anchor="middle" fill="#ffffff">?</text>
+    <rect x="620" y="370" width="150" height="190" rx="24" fill="#f59e0b"/>
+    <text x="695" y="490" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="700" text-anchor="middle" fill="#ffffff">?</text>
+    <rect x="800" y="370" width="150" height="190" rx="24" fill="#ffffff"/>
+    <rect x="980" y="370" width="150" height="190" rx="24" fill="#f59e0b"/>
+    <text x="1055" y="490" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="700" text-anchor="middle" fill="#ffffff">?</text>
+  </g>
+
+  <text x="80" y="290" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#ffffff">Memory</text>
+  <text x="80" y="390" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#fbbf24">Card Game</text>
+  <text x="80" y="460" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#ede9fe">Flip cards and match pairs for fun!</text>
+</svg>

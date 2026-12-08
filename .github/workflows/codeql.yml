@@ -23,9 +23,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Start CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
 
       - name: Run the analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
